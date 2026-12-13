@@ -1,6 +1,7 @@
 package org.insbaixcamp.fitnessapp.ui.screen
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -33,12 +34,14 @@ fun ProfileScreen(
     genere: String = "Dona",
     alcada: String = "165 cm",
     pes: String = "60 kg",
-    onEditClick: () -> Unit = {}
+    onEditClick: () -> Unit = {},
+    onWeightClick: () -> Unit = {}
 ) {
     Column(
         modifier = Modifier
             .fillMaxSize()
             .background(BackgroundColor)
+            .statusBarsPadding()
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 20.dp, vertical = 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -117,6 +120,7 @@ fun ProfileScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(110.dp)
+                .clickable { onWeightClick() }
         ) {
             Row(
                 modifier = Modifier

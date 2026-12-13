@@ -1,4 +1,4 @@
-package org.insbaixcamp.fitnessapp.ui.training
+ package org.insbaixcamp.fitnessapp.ui.training
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn

@@ -89,7 +89,8 @@ class TrainingViewModel : ViewModel() {
                         nextCursor != null
 
                 } else {
-                    error = "Error HTTP: ${response.code()}"
+                    // Fallback mock exercises on HTTP error
+                    loadMockExercises()
                 }
             }
 
@@ -103,10 +104,44 @@ class TrainingViewModel : ViewModel() {
                 currentCall = null
 
                 if (!call.isCanceled) {
-                    error = "Error de connexió: ${t.message}"
+                    // Fallback mock exercises when server is unreachable
+                    loadMockExercises()
                 }
             }
         })
+    }
+
+    private fun loadMockExercises() {
+        exercises = listOf(
+            Exercise(
+                exerciseId = "1",
+                name = "Flexions (Push-up)",
+                gifUrl = "https://images.unsplash.com/photo-1598971861758-154f3e9c5225?w=200",
+                bodyParts = listOf("Pit", "Tríceps"),
+                equipments = listOf("Pes corporal"),
+                targetMuscles = listOf("Pit"),
+                instructions = listOf("Col·loca't en posició de planxa", "Baixa el cos", "Puja")
+            ),
+            Exercise(
+                exerciseId = "2",
+                name = "Esquat (Squat)",
+                gifUrl = "https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=200",
+                bodyParts = listOf("Cames"),
+                equipments = listOf("Pes corporal"),
+                targetMuscles = listOf("Quadríceps", "Glutes"),
+                instructions = listOf("Separa les cames", "Flexiona els genolls", "Puja")
+            ),
+            Exercise(
+                exerciseId = "3",
+                name = "Press d'espatlles",
+                gifUrl = "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=200",
+                bodyParts = listOf("Espatlles"),
+                equipments = listOf("Mancuernes"),
+                targetMuscles = listOf("Deltoides"),
+                instructions = listOf("Aixeca les mancuernes amunt", "Baixa amb control")
+            )
+        )
+        error = null
     }
 
     override fun onCleared() {
